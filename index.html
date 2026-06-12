@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Payer Intelligence Engine</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <div class="brand">
+          <div class="brand-mark">PI</div>
+          <div>
+            <h1>Payer Intelligence Engine</h1>
+            <p>Provider performance and risk scoring</p>
+          </div>
+        </div>
+
+        <div class="filters" aria-label="Provider filters">
+          <input id="searchInput" class="search" type="search" placeholder="Search provider, ID, NPI, specialty" />
+          <select id="categoryFilter" aria-label="Filter by provider category"></select>
+          <select id="specialtyFilter" aria-label="Filter by specialty"></select>
+          <select id="regionFilter" aria-label="Filter by region"></select>
+        </div>
+
+        <div id="categoryMatrix" class="category-matrix" aria-label="Provider category counts"></div>
+
+        <div id="providerList" class="provider-list" aria-label="Provider ranking"></div>
+
+        <div id="engineMeta" class="engine-meta"></div>
+      </aside>
+
+      <main class="main">
+        <header class="topbar">
+          <div>
+            <span class="eyebrow">Rules + ML-ready scoring + anomaly detection</span>
+            <h2>Provider intelligence command center</h2>
+            <p>Explainable classification for preferred, standard, watchlist, and high-risk provider actions.</p>
+          </div>
+          <div class="top-actions">
+            <button id="uploadButton" class="action-button" type="button">Upload data</button>
+            <button id="exportQueueButton" class="action-button" type="button">Export queue</button>
+            <button id="createCaseButton" class="action-button primary" type="button">Create case</button>
+          </div>
+        </header>
+
+        <input id="dataUpload" type="file" accept=".json,.csv" hidden />
+
+        <section id="kpis" class="kpis" aria-label="Portfolio KPIs"></section>
+
+        <nav id="tabBar" class="tab-bar" aria-label="Product views">
+          <button class="active" type="button" data-tab="overview">Overview</button>
+          <button type="button" data-tab="claims">Claims</button>
+          <button type="button" data-tab="trends">Trends & peers</button>
+          <button type="button" data-tab="network">Network</button>
+          <button type="button" data-tab="cases">Cases</button>
+          <button type="button" data-tab="settings">Settings</button>
+        </nav>
+
+        <article id="providerProfile" class="profile" aria-label="Selected provider workspace"></article>
+      </main>
+    </div>
+
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+    <script type="module" src="./src/app.js"></script>
+  </body>
+</html>
